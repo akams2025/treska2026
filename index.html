@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>Akam ❤️ Tresko</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic&display=swap" rel="stylesheet">
+
+<style>
+body{
+margin:0;
+padding:0;
+font-family:'Noto Naskh Arabic', sans-serif;
+background: radial-gradient(circle, #1a001a, #000);
+overflow:hidden;
+color:white;
+text-align:center;
+}
+
+/* دڵەکان */
+.heart{
+position:fixed;
+top:-10px;
+color:#ff2e63;
+animation:fall linear infinite;
+font-size:20px;
+}
+
+@keyframes fall{
+to{
+transform:translateY(110vh);
+}
+}
+
+.container{
+position:relative;
+top:80px;
+z-index:2;
+}
+
+h1{
+margin:10px;
+font-size:28px;
+text-shadow:0 0 10px #ff2e63;
+}
+
+button{
+margin-top:30px;
+padding:15px 35px;
+font-size:20px;
+border:none;
+border-radius:50px;
+background:#ff2e63;
+color:white;
+cursor:pointer;
+box-shadow:0 0 25px #ff2e63;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.1);
+background:#ff0055;
+}
+
+#loading{
+display:none;
+margin-top:20px;
+font-size:22px;
+}
+
+#result{
+display:none;
+margin-top:30px;
+animation:fadeIn 2s;
+}
+
+@keyframes fadeIn{
+from{opacity:0;}
+to{opacity:1;}
+}
+
+img{
+width:280px;
+border-radius:25px;
+box-shadow:0 0 40px #ff2e63;
+}
+
+#text{
+margin-top:20px;
+font-size:28px;
+color:#ffb6c1;
+text-shadow:0 0 10px #ff2e63;
+}
+</style>
+</head>
+
+<body>
+
+<!-- دڵەکان -->
+<script>
+for(let i=0;i<40;i++){
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="❤";
+heart.style.left=Math.random()*100+"%";
+heart.style.animationDuration=(3+Math.random()*5)+"s";
+heart.style.fontSize=(15+Math.random()*20)+"px";
+document.body.appendChild(heart);
+}
+</script>
+
+<div class="container">
+
+<h1>18/12/2025</h1>
+<h1>25/3/2026</h1>
+<h1>Akam💍Tresko</h1>
+
+<button onclick="start()">❤️ دابگرە</button>
+
+<div id="loading">...بەداگرتن</div>
+
+<div id="result">
+<img src="https://i.ibb.co/9mC6Mjn4/1769545963344.png">
+<div id="text"></div>
+</div>
+
+</div>
+
+<script>
+function start(){
+document.getElementById("loading").style.display="block";
+
+setTimeout(()=>{
+document.getElementById("loading").style.display="none";
+document.getElementById("result").style.display="block";
+typeText();
+},3000);
+}
+
+let text="تا مردن تۆ تۆ تۆ ❤💋 خۆشم ئەوێی";
+let i=0;
+
+function typeText(){
+if(i<text.length){
+document.getElementById("text").innerHTML+=text.charAt(i);
+i++;
+setTimeout(typeText,80);
+}
+}
+</script>
+
+</body>
+</html>
